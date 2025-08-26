@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lishii's Lustre - Exquisite Jewelry</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-gold: #d4af37;
+            --dark-gold: #b8941f;
+            --black: #1a1a1a;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --gray: #888888;
+            --dark-gray: #444444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-gold);
+            color: var(--black);
+            padding: 12px 24px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: var(--dark-gold);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-gold);
+            color: var(--black);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: var(--primary-gold);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+        
+        .logo span {
+            color: var(--white);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-gold);
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-icons a {
+            color: var(--white);
+            margin-left: 20px;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-icons a:hover {
+            color: var(--primary-gold);
+        }
+        
+        .cart-count, .message-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--primary-gold);
+            color: var(--black);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1515562141207-7a88fb7ad5e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Featured Products */
+        .featured-products {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product {
+            background: var(--light-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .product-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-info p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            color: var(--primary-gold);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .category-card {
+            position: relative;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            color: var(--white);
+        }
+        
+        .category-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Admin Dashboard */
+        .admin-dashboard {
+            padding: 80px 0;
+            background: var(--white);
+            display: none;
+        }
+        
+        .dashboard-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark-gray);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-gold);
+            border-bottom: 3px solid var(--primary-gold);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .orders-table, .messages-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .orders-table th, .orders-table td,
+        .messages-table th, .messages-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .orders-table th, .messages-table th {
+            background-color: var(--light-gray);
+            font-weight: 600;
+        }
+        
+        .order-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #ffeeba;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background-color: #c3e6cb;
+            color: #155724;
+        }
+        
+        .status-processing {
+            background-color: #b8daff;
+            color: #004085;
+        }
+        
+        .message-row {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .message-row:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .message-unread {
+            font-weight: 600;
+        }
+        
+        .message-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 600px;
+            background: var(--white);
+            border-radius: 10px;
+            z-index: 1002;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message-modal.open {
+            display: block;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .message-header h3 {
+            font-size: 1.5rem;
+            color: var(--black);
+        }
+        
+        .close-message {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+        
+        .message-details {
+            margin-bottom: 20px;
+        }
+        
+        .message-detail {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .message-label {
+            font-weight: 600;
+            min-width: 100px;
+        }
+        
+        .message-content {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+        }
+        
+        /* Image Upload */
+        .image-upload {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .upload-area {
+            padding: 40px 20px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .upload-area p {
+            color: var(--gray);
+        }
+        
+        .upload-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .preview-item {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .preview-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark-gray);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+        
+        .testimonial-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .testimonial {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 350px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: var(--dark-gray);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        .author-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            padding: 15px 30px;
+            background: var(--primary-gold);
+            color: var(--black);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--dark-gold);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+        }
+        
+        .footer-col p, .footer-col a {
+            color: #bbb;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-col a:hover {
+            color: var(--primary-gold);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-gold);
+            color: var(--black);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+        }
+        
+        /* Shopping Cart */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .cart-modal.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-header h3 {
+            font-size: 1.5rem;
+            color: var(--black);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+        
+        .cart-items {
+            padding: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-details h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+        
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .cart-total {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .cart-buttons {
+            padding: 0 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Checkout Form */
+        .checkout-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 600px;
+            background: var(--white);
+            border-radius: 10px;
+            z-index: 1001;
+            padding: 30px;
+            display: none;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .checkout-modal.open {
+            display: block;
+        }
+        
+        .checkout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .checkout-header h3 {
+            font-size: 1.8rem;
+            color: var(--black);
+        }
+        
+        .close-checkout {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+        
+        .checkout-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .checkout-summary {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .checkout-summary h4 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .checkout-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        /* Admin Login */
+        .admin-login {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 400px;
+            background: var(--white);
+            border-radius: 10px;
+            z-index: 1003;
+            padding: 30px;
+            display: none;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .admin-login.open {
+            display: block;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h3 {
+            font-size: 1.8rem;
+            color: var(--black);
+            margin-bottom: 10px;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .login-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-img, .about-text {
+                flex: none;
+                width: 100%;
+            }
+            
+            .checkout-form {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: var(--black);
+                width: 100%;
+                height: calc(100vh - 70px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.5s ease;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 4px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 4px;
+            }
+            
+            .cart-modal {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .dashboard-tabs {
+                flex-direction: column;
+            }
+            
+            .orders-table, .messages-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Lishii's <span>Lustre</span></div>
+            
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="#" id="admin-icon">
+                    <i class="fas fa-user-cog"></i>
+                </a>
+                <a href="#" id="message-icon">
+                    <i class="fas fa-envelope"></i>
+                    <span class="message-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Timeless Elegance</h1>
+            <p>Exquisite jewelry pieces crafted to perfection for every occasion. Each piece tells a story of luxury, craftsmanship, and unparalleled beauty.</p>
+            <a href="#" class="btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Pieces</h2>
+                <p>Our most beloved jewelry designs</p>
+            </div>
+            
+            <div class="products">
+                <div class="product">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Gold Necklace">
+                    </div>
+                    <div class="product-info">
+                        <h3>Lustrous Gold Necklace</h3>
+                        <p>18K gold with diamond accents</p>
+                        <div class="price">$1,250</div>
+                        <a href="#" class="btn add-to-cart" data-id="1" data-name="Lustrous Gold Necklace" data-price="1250" data-img="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80">Add to Cart</a>
+                    </div>
+                </div>
+                
+                <div class="product">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=776&q=80" alt="Diamond Ring">
+                    </div>
+                    <div class="product-info">
+                        <h3>Eternal Diamond Ring</h3>
+                        <p>Platinum band with brilliant cut diamond</p>
+                        <div class="price">$2,800</div>
+                        <a href="#" class="btn add-to-cart" data-id="2" data-name="Eternal Diamond Ring" data-price="2800" data-img="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=776&q=80">Add to Cart</a>
+                    </div>
+                </div>
+                
+                <div class="product">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1596944940737-6e59b93df3a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Pearl Earrings">
+                    </div>
+                    <div class="product-info">
+                        <h3>Classic Pearl Earrings</h3>
+                        <p>South sea pearls with gold setting</p>
+                        <div class="price">$950</div>
+                        <a href="#" class="btn add-to-cart" data-id="3" data-name="Classic Pearl Earrings" data-price="950" data-img="https://images.unsplash.com/photo-1596944940737-6e59b93df3a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Collections</h2>
+                <p>Find the perfect piece for every occasion</p>
+            </div>
+            
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Necklaces">
+                    <div class="category-overlay">
+                        <h3>Necklaces</h3>
+                        <p>Elegant pieces to adorn your neckline</p>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Rings">
+                    <div class="category-overlay">
+                        <h3>Rings</h3>
+                        <p>Symbols of love and commitment</p>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1594576722512-582d5577dcce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Earrings">
+                    <div class="category-overlay">
+                        <h3>Earrings</h3>
+                        <p>Sparkling accents for your ears</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-dashboard" id="admin-dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>Admin Dashboard</h2>
+                <p>Manage your store, orders, and messages</p>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="orders">Orders</button>
+                <button class="tab-btn" data-tab="messages">Messages</button>
+                <button class="tab-btn" data-tab="products">Products</button>
+                <button class="tab-btn" data-tab="upload">Image Upload</button>
+            </div>
+            
+            <div class="tab-content active" id="orders-tab">
+                <h3>Recent Orders</h3>
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-2023-001</td>
+                            <td>Sarah Johnson</td>
+                            <td>Oct 12, 2023</td>
+                            <td>$1,250.00</td>
+                            <td><span class="order-status status-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-2023-002</td>
+                            <td>Michael Brown</td>
+                            <td>Oct 11, 2023</td>
+                            <td>$2,800.00</td>
+                            <td><span class="order-status status-processing">Processing</span></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-2023-003</td>
+                            <td>Emily Davis</td>
+                            <td>Oct 10, 2023</td>
+                            <td>$950.00</td>
+                            <td><span class="order-status status-pending">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="tab-content" id="messages-tab">
+                <h3>Customer Messages</h3>
+                <table class="messages-table">
+                    <thead>
+                        <tr>
+                            <th>From</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="message-row message-unread" data-message="1">
+                            <td>Robert Wilson</td>
+                            <td>Custom order inquiry</td>
+                            <td>Oct 12, 2023</td>
+                            <td>Unread</td>
+                        </tr>
+                        <tr class="message-row" data-message="2">
+                            <td>Jennifer Lee</td>
+                            <td>Question about ring sizing</td>
+                            <td>Oct 11, 2023</td>
+                            <td>Read</td>
+                        </tr>
+                        <tr class="message-row" data-message="3">
+                            <td>David Miller</td>
+                            <td>Shipping information request</td>
+                            <td>Oct 10, 2023</td>
+                            <td>Read</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="tab-content" id="products-tab">
+                <h3>Product Management</h3>
+                <p>Here you can add, edit, or remove products from your store.</p>
+                <div class="product-form">
+                    <div class="form-group">
+                        <label for="product-name">Product Name</label>
+                        <input type="text" id="product-name" placeholder="Enter product name">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Price ($)</label>
+                        <input type="number" id="product-price" placeholder="Enter price">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" placeholder="Enter product description"></textarea>
+                    </div>
+                    <button class="btn">Add Product</button>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="upload-tab">
+                <h3>Image Upload</h3>
+                <p>Upload images for your products, collections, or website banners.</p>
+                
+                <div class="image-upload">
+                    <div class="upload-area" id="upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to browse or drag & drop images here</p>
+                        <input type="file" id="file-input" multiple style="display: none;">
+                    </div>
+                    
+                    <div class="upload-preview" id="upload-preview">
+                        <!-- Preview images will be added here -->
+                    </div>
+                    
+                    <button class="btn" id="upload-btn">Upload Images</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ad5e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="About Lishii's Lustre">
+                </div>
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2010, Lishii's Lustre began as a small boutique with a passion for creating extraordinary jewelry pieces that capture the essence of elegance and sophistication.</p>
+                    <p>Each piece in our collection is meticulously crafted by skilled artisans using only the finest materials, including ethically sourced diamonds, precious gemstones, and recycled metals.</p>
+                    <p>We believe that jewelry is not just an accessory, but a reflection of one's personality and a testament to life's most precious moments.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Testimonials</h2>
+                <p>What our customers say about us</p>
+            </div>
+            
+            <div class="testimonial-container">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        <p>"The craftsmanship of my engagement ring exceeded all expectations. The attention to detail is remarkable!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sarah Johnson">
+                        <div class="author-details">
+                            <h4>Sarah Johnson</h4>
+                            <p>Customer since 2018</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        <p>"I've purchased multiple pieces from Lishii's Lustre and each one is more beautiful than the last. Their customer service is exceptional."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Emily Roberts">
+                        <div class="author-details">
+                            <h4>Emily Roberts</h4>
+                            <p>Customer since 2015</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        <p>"The necklace I bought for my wife's anniversary was stunning. She receives compliments everywhere she goes."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Thompson">
+                        <div class="author-details">
+                            <h4>Michael Thompson</h4>
+                            <p>Customer since 2020</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Be the first to know about new collections, exclusive events, and special promotions.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Lishii's Lustre</h3>
+                    <p>Creating exquisite jewelry that celebrates life's most precious moments since 2010.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <a href="#">Necklaces</a>
+                    <a href="#">Rings</a>
+                    <a href="#">Earrings</a>
+                    <a href="#">Bracelets</a>
+                    <a href="#">Collections</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Information</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Shipping & Returns</a>
+                    <a href="#">Care Guide</a>
+                    <a href="#">FAQs</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, Jewelry District, CA 90210</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@lishiislustre.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 10AM-6PM</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Lishii's Lustre. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be added here dynamically -->
+            <p class="empty-cart-message">Your cart is empty</p>
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cart-total">$0.00</span>
+        </div>
+        <div class="cart-buttons">
+            <button class="btn" id="checkout-btn">Proceed to Checkout</button>
+            <button class="btn btn-outline" id="continue-shopping">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Checkout Form -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-header">
+            <h3>Checkout</h3>
+            <button class="close-checkout" id="close-checkout">&times;</button>
+        </div>
+        <form class="checkout-form" id="checkout-form">
+            <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" required>
+            </div>
+            <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group full">
+                <label for="address">Shipping Address</label>
+                <input type="text" id="address" required>
+            </div>
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" required>
+            </div>
+            <div class="form-group">
+                <label for="zip">ZIP Code</label>
+                <input type="text" id="zip" required>
+            </div>
+            <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" required>
+                    <option value="">Select Country</option>
+                    <option value="usa">United States</option>
+                    <option value="canada">Canada</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="australia">Australia</option>
+                </select>
+            </div>
+            <div class="form-group full">
+                <label for="card-number">Credit Card Number</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+            </div>
+            <div class="form-group">
+                <label for="expiry">Expiry Date</label>
+                <input type="text" id="expiry" placeholder="MM/YY" required>
+            </div>
+            <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" placeholder="123" required>
+            </div>
+            
+            <div class="checkout-summary">
+                <h4>Order Summary</h4>
+                <div id="checkout-summary-items">
+                    <!-- Summary items will be added here dynamically -->
+                </div>
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span id="checkout-total">$0.00</span>
+                </div>
+            </div>
+            
+            <div class="checkout-buttons">
+                <button type="button" class="btn btn-outline" id="back-to-cart">Back to Cart</button>
+                <button type="submit" class="btn">Place Order</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="message-modal" id="message-modal">
+        <div class="message-header">
+            <h3>Customer Message</h3>
+            <button class="close-message" id="close-message">&times;</button>
+        </div>
+        <div class="message-details">
+            <div class="message-detail">
+                <span class="message-label">From:</span>
+                <span id="message-from">Robert Wilson</span>
+            </div>
+            <div class="message-detail">
+                <span class="message-label">Date:</span>
+                <span id="message-date">Oct 12, 2023</span>
+            </div>
+            <div class="message-detail">
+                <span class="message-label">Subject:</span>
+                <span id="message-subject">Custom order inquiry</span>
+            </div>
+        </div>
+        <div class="message-content" id="message-content">
+            <p>Hello, I'm interested in a custom necklace with a specific gemstone. Can you create pieces with aquamarine stones? I'd like something in a pendant style with a gold chain.</p>
+            <p>Please let me know if this is possible and what the process would be. Thank you!</p>
+        </div>
+        <div class="message-reply">
+            <h4>Reply to Customer</h4>
+            <textarea placeholder="Type your response here..." rows="4"></textarea>
+            <button class="btn" style="margin-top: 15px;">Send Response</button>
+        </div>
+    </div>
+
+    <!-- Admin Login -->
+    <div class="admin-login" id="admin-login">
+        <div class="login-header">
+            <h3>Admin Login</h3>
+            <p>Access your store management dashboard</p>
+        </div>
+        <form class="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <div class="login-buttons">
+                <button type="button" class="btn btn-outline" id="cancel-login">Cancel</button>
+                <button type="submit" class="btn">Login</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        // Data storage for products and cart
+        const products = [
+            {
+                id: 1,
+                name: "Lustrous Gold Necklace",
+                price: 1250,
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
+                description: "18K gold with diamond accents"
+            },
+            {
+                id: 2,
+                name: "Eternal Diamond Ring",
+                price: 2800,
+                image: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=776&q=80",
+                description: "Platinum band with brilliant cut diamond"
+            },
+            {
+                id: 3,
+                name: "Classic Pearl Earrings",
+                price: 950,
+                image: "https://images.unsplash.com/photo-1596944940737-6e59b93df3a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
+                description: "South sea pearls with gold setting"
+            }
+        ];
+
+        // Sample messages data
+        const messages = [
+            {
+                id: 1,
+                from: "Robert Wilson",
+                date: "Oct 12, 2023",
+                subject: "Custom order inquiry",
+                content: "Hello, I'm interested in a custom necklace with a specific gemstone. Can you create pieces with aquamarine stones? I'd like something in a pendant style with a gold chain.\n\nPlease let me know if this is possible and what the process would be. Thank you!",
+                read: false
+            },
+            {
+                id: 2,
+                from: "Jennifer Lee",
+                date: "Oct 11, 2023",
+                subject: "Question about ring sizing",
+                content: "I'm interested in purchasing the Eternal Diamond Ring but I'm unsure about my ring size. Do you offer resizing services if the ring doesn't fit? How does that process work?",
+                read: true
+            },
+            {
+                id: 3,
+                from: "David Miller",
+                date: "Oct 10, 2023",
+                subject: "Shipping information request",
+                content: "I placed an order last week (#ORD-2023-003) and was wondering about the shipping status. Could you provide me with a tracking number? Also, what is your policy on international shipping to Canada?",
+                read: true
+            }
+        ];
+
+        let cart = [];
+        let uploadedImages = [];
+        
+        // DOM Elements
+        const cartIcon = document.getElementById('cart-icon');
+        const cartModal = document.getElementById('cart-modal');
+        const closeCart = document.getElementById('close-cart');
+        const overlay = document.getElementById('overlay');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        const cartCount = document.querySelector('.cart-count');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const continueShopping = document.getElementById('continue-shopping');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const closeCheckout = document.getElementById('close-checkout');
+        const backToCart = document.getElementById('back-to-cart');
+        const checkoutForm = document.getElementById('checkout-form');
+        const checkoutSummary = document.getElementById('checkout-summary-items');
+        const checkoutTotal = document.getElementById('checkout-total');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('nav ul');
+        const adminIcon = document.getElementById('admin-icon');
+        const adminLogin = document.getElementById('admin-login');
+        const cancelLogin = document.getElementById('cancel-login');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const messageIcon = document.getElementById('message-icon');
+        const messageCount = document.querySelector('.message-count');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const messageRows = document.querySelectorAll('.message-row');
+        const messageModal = document.getElementById('message-modal');
+        const closeMessage = document.getElementById('close-message');
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const uploadPreview = document.getElementById('upload-preview');
+        const uploadBtn = document.getElementById('upload-btn');
+        
+        // Event Listeners
+        cartIcon.addEventListener('click', openCart);
+        closeCart.addEventListener('click', closeCartModal);
+        overlay.addEventListener('click', closeAllModals);
+        checkoutBtn.addEventListener('click', openCheckout);
+        continueShopping.addEventListener('click', closeCartModal);
+        closeCheckout.addEventListener('click', closeCheckoutModal);
+        backToCart.addEventListener('click', backToCartFromCheckout);
+        checkoutForm.addEventListener('submit', placeOrder);
+        hamburger.addEventListener('click', toggleMobileMenu);
+        adminIcon.addEventListener('click', openAdminLogin);
+        cancelLogin.addEventListener('click', closeAdminLogin);
+        messageIcon.addEventListener('click', openMessagesTab);
+        
+        // Add event listeners to all "Add to Cart" buttons
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = parseInt(this.getAttribute('data-id'));
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+                const image = this.getAttribute('data-img');
+                
+                addToCart({id, name, price, image});
+            });
+        });
+        
+        // Tab functionality
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all tabs
+                tabBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all tab content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show the corresponding tab content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Message row click event
+        messageRows.forEach(row => {
+            row.addEventListener('click', function() {
+                const messageId = this.getAttribute('data-message');
+                openMessageModal(messageId);
+            });
+        });
+        
+        // Close message modal
+        closeMessage.addEventListener('click', closeMessageModal);
+        
+        // Image upload functionality
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', handleFileSelect);
+        
+        uploadBtn.addEventListener('click', uploadImages);
+        
+        // Functions
+        function openCart() {
+            cartModal.classList.add('open');
+            overlay.classList.add('active');
+            updateCartDisplay();
+        }
+        
+        function closeCartModal() {
+            cartModal.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+        
+        function closeCheckoutModal() {
+            checkoutModal.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+        
+        function closeMessageModal() {
+            messageModal.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+        
+        function closeAllModals() {
+            closeCartModal();
+            closeCheckoutModal();
+            closeMessageModal();
+            closeAdminLogin();
+        }
+        
+        function openCheckout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add items to your cart before checkout.');
+                return;
+            }
+            
+            closeCartModal();
+            checkoutModal.classList.add('open');
+            overlay.classList.add('active');
+            updateCheckoutSummary();
+        }
+        
+        function backToCartFromCheckout() {
+            checkoutModal.classList.remove('open');
+            openCart();
+        }
+        
+        function toggleMobileMenu() {
+            navMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+        
+        function openAdminLogin(e) {
+            e.preventDefault();
+            adminLogin.classList.add('open');
+            overlay.classList.add('active');
+        }
+        
+        function closeAdminLogin() {
+            adminLogin.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+        
+        function openMessagesTab(e) {
+            e.preventDefault();
+            adminLogin.classList.add('open');
+            overlay.classList.add('active');
+            
+            // After login, we would show the dashboard with messages tab active
+            // For demo purposes, we'll simulate a successful login
+            setTimeout(() => {
+                closeAdminLogin();
+                adminDashboard.style.display = 'block';
+                // Scroll to admin dashboard
+                adminDashboard.scrollIntoView({behavior: 'smooth'});
+                
+                // Activate messages tab
+                tabBtns.forEach(btn => btn.classList.remove('active'));
+                document.querySelector('[data-tab="messages"]').classList.add('active');
+                
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById('messages-tab').classList.add('active');
+            }, 500);
+        }
+        
+        function openMessageModal(messageId) {
+            const message = messages.find(m => m.id == messageId);
+            if (message) {
+                document.getElementById('message-from').textContent = message.from;
+                document.getElementById('message-date').textContent = message.date;
+                document.getElementById('message-subject').textContent = message.subject;
+                document.getElementById('message-content').textContent = message.content;
+                
+                // Mark as read
+                if (!message.read) {
+                    message.read = true;
+                    updateMessageCount();
+                    const row = document.querySelector(`[data-message="${messageId}"]`);
+                    row.classList.remove('message-unread');
+                    row.querySelector('td:last-child').textContent = 'Read';
+                }
+                
+                messageModal.classList.add('open');
+                overlay.classList.add('active');
+            }
+        }
+        
+        function updateMessageCount() {
+            const unreadCount = messages.filter(m => !m.read).length;
+            messageCount.textContent = unreadCount;
+        }
+        
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (!files.length) return;
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                if (!file.type.match('image.*')) continue;
+                
+                const reader = new FileReader();
+                reader.onload = (function(theFile) {
+                    return function(e) {
+                        const previewItem = document.createElement('div');
+                        previewItem.className = 'preview-item';
+                        
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.title = theFile.name;
+                        
+                        const removeBtn = document.createElement('div');
+                        removeBtn.className = 'preview-remove';
+                        removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                        removeBtn.addEventListener('click', function() {
+                            previewItem.remove();
+                            const index = uploadedImages.indexOf(theFile);
+                            if (index !== -1) {
+                                uploadedImages.splice(index, 1);
+                            }
+                        });
+                        
+                        previewItem.appendChild(img);
+                        previewItem.appendChild(removeBtn);
+                        uploadPreview.appendChild(previewItem);
+                        
+                        uploadedImages.push(theFile);
+                    };
+                })(file);
+                
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function uploadImages() {
+            if (uploadedImages.length === 0) {
+                alert('Please select images to upload first.');
+                return;
+            }
+            
+            // Simulate upload process
+            alert(`Uploading ${uploadedImages.length} images...`);
+            
+            // Clear preview and uploaded images
+            uploadPreview.innerHTML = '';
+            uploadedImages = [];
+            fileInput.value = '';
+        }
+        
+        function addToCart(product) {
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            showAddedToCartMessage(product.name);
+        }
+        
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartCount();
+            updateCartDisplay();
+            
+            if (cart.length === 0) {
+                document.querySelector('.empty-cart-message').style.display = 'block';
+            }
+        }
+        
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = count;
+        }
+        
+        function updateCartDisplay() {
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart-message">Your cart is empty</p>';
+                cartTotal.textContent = '$0.00';
+                return;
+            }
+            
+            let cartHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-img">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p>$${item.price.toFixed(2)} x ${item.quantity}</p>
+                            <div class="cart-item-price">$${itemTotal.toFixed(2)}</div>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = cartHTML;
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        function updateCheckoutSummary() {
+            let summaryHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                summaryHTML += `
+                    <div class="summary-item">
+                        <span>${item.name} x ${item.quantity}</span>
+                        <span>$${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+            
+            checkoutSummary.innerHTML = summaryHTML;
+            checkoutTotal.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        function placeOrder(e) {
+            e.preventDefault();
+            
+            // In a real application, you would process the payment and order here
+            alert('Order placed successfully! Thank you for your purchase.');
+            
+            // Clear the cart
+            cart = [];
+            updateCartCount();
+            updateCartDisplay();
+            
+            // Close modals
+            closeAllModals();
+            
+            // Reset form
+            checkoutForm.reset();
+        }
+        
+        function showAddedToCartMessage(productName) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.right = '20px';
+            notification.style.backgroundColor = 'var(--primary-gold)';
+            notification.style.color = 'var(--black)';
+            notification.style.padding = '15px 20px';
+            notification.style.borderRadius = '4px';
+            notification.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+            notification.style.zIndex = '1000';
+            notification.style.fontWeight = '500';
+            notification.textContent = `Added ${productName} to cart!`;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+        
+        // Initialize cart count and message count
+        updateCartCount();
+        updateMessageCount();
+    </script>
+</body>
+</html>

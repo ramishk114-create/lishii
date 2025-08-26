@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lishii's Lustre - Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-gold: #d4af37;
+            --dark-gold: #b8941f;
+            --black: #1a1a1a;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --gray: #888888;
+            --dark-gray: #444444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-gold);
+            color: var(--black);
+            padding: 12px 24px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: var(--dark-gold);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-gold);
+            color: var(--black);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: var(--primary-gold);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Admin Login */
+        .admin-login {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .login-container {
+            width: 90%;
+            max-width: 450px;
+            background: var(--white);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .login-header {
+            margin-bottom: 30px;
+        }
+        
+        .login-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: var(--gray);
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .login-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Admin Dashboard */
+        .admin-dashboard {
+            display: none;
+            padding: 20px 0;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 2rem;
+            color: var(--black);
+        }
+        
+        .logout-btn {
+            background: var(--light-gray);
+            color: var(--dark-gray);
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #e5e5e5;
+        }
+        
+        .dashboard-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark-gray);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-gold);
+            border-bottom: 3px solid var(--primary-gold);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            color: var(--gray);
+        }
+        
+        .orders-table, .messages-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .orders-table th, .orders-table td,
+        .messages-table th, .messages-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .orders-table th, .messages-table th {
+            background-color: var(--light-gray);
+            font-weight: 600;
+        }
+        
+        .order-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #ffeeba;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background-color: #c3e6cb;
+            color: #155724;
+        }
+        
+        .status-processing {
+            background-color: #b8daff;
+            color: #004085;
+        }
+        
+        .message-row {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .message-row:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .message-unread {
+            font-weight: 600;
+        }
+        
+        .message-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 600px;
+            background: var(--white);
+            border-radius: 10px;
+            z-index: 1002;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message-modal.open {
+            display: block;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .message-header h3 {
+            font-size: 1.5rem;
+            color: var(--black);
+        }
+        
+        .close-message {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+        
+        .message-details {
+            margin-bottom: 20px;
+        }
+        
+        .message-detail {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .message-label {
+            font-weight: 600;
+            min-width: 100px;
+        }
+        
+        .message-content {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+        }
+        
+        /* Image Upload */
+        .image-upload {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .upload-area {
+            padding: 40px 20px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .upload-area p {
+            color: var(--gray);
+        }
+        
+        .upload-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .preview-item {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .preview-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .dashboard-tabs {
+                flex-direction: column;
+            }
+            
+            .orders-table, .messages-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Login -->
+    <div class="admin-login" id="admin-login">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>Lishii's Lustre</h2>
+                <p>Admin Dashboard Login</p>
+            </div>
+            
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="login-buttons">
+                    <button type="submit" class="btn">Login</button>
+                    <a href="#" class="btn btn-outline">Back to Store</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="admin-dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <a href="#" class="logout-btn" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h3>42</h3>
+                    <p>Total Orders</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3>128</h3>
+                    <p>Registered Customers</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>16</h3>
+                    <p>New Messages</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>$12,548</h3>
+                    <p>Total Revenue</p>
+                </div>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="orders">Orders</button>
+                <button class="tab-btn" data-tab="messages">Messages</button>
+                <button class="tab-btn" data-tab="products">Products</button>
+                <button class="tab-btn" data-tab="upload">Image Upload</button>
+            </div>
+            
+            <div class="tab-content active" id="orders-tab">
+                <h2>Recent Orders</h2>
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-2023-001</td>
+                            <td>Sarah Johnson</td>
+                            <td>Oct 12, 2023</td>
+                            <td>$1,250.00</td>
+                            <td><span class="order-status status-completed">Completed</span></td>
+                            <td>
+                                <button class="btn" style="padding: 5px 10px; font-size: 0.9rem;">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-2023-002</td>
+                            <td>Michael Brown</td>
+                            <td>Oct 11, 2023</td>
+                            <td>$2,800.00</td>
+                            <td><span class="order-status status-processing">Processing</span></td>
+                            <td>
+                                <button class="btn" style="padding: 5px 10px; font-size: 0.9rem;">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-2023-003</td>
+                            <td>Emily Davis</td>
+                            <td>Oct 10, 2023</td>
+                            <td>$950.00</td>
+                            <td><span class="order-status status-pending">Pending</span></td>
+                            <td>
+                                <button class="btn" style="padding: 5px 10px; font-size: 0.9rem;">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-2023-004</td>
+                            <td>Robert Wilson</td>
+                            <td>Oct 9, 2023</td>
+                            <td>$3,200.00</td>
+                            <td><span class="order-status status-processing">Processing</span></td>
+                            <td>
+                                <button class="btn" style="padding: 5px 10px; font-size: 0.9rem;">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-2023-005</td>
+                            <td>Jennifer Lee</td>
+                            <td>Oct 8, 2023</td>
+                            <td>$1,575.00</td>
+                            <td><span class="order-status status-completed">Completed</span></td>
+                            <td>
+                                <button class="btn" style="padding: 5px 10px; font-size: 0.9rem;">View</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="tab-content" id="messages-tab">
+                <h2>Customer Messages</h2>
+                <table class="messages-table">
+                    <thead>
+                        <tr>
+                            <th>From</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="message-row message-unread" data-message="1">
+                            <td>Robert Wilson</td>
+                            <td>Custom order inquiry</td>
+                            <td>Oct 12, 2023</td>
+                            <td>Unread</td>
+                        </tr>
+                        <tr class="message-row" data-message="2">
+                            <td>Jennifer Lee</td>
+                            <td>Question about ring sizing</td>
+                            <td>Oct 11, 2023</td>
+                            <td>Read</td>
+                        </tr>
+                        <tr class="message-row" data-message="3">
+                            <td>David Miller</td>
+                            <td>Shipping information request</td>
+                            <td>Oct 10, 2023</td>
+                            <td>Read</td>
+                        </tr>
+                        <tr class="message-row message-unread" data-message="4">
+                            <td>Amanda Johnson</td>
+                            <td>Wedding ring consultation</td>
+                            <td>Oct 9, 2023</td>
+                            <td>Unread</td>
+                        </tr>
+                        <tr class="message-row" data-message="5">
+                            <td>Thomas Wright</td>
+                            <td>Product availability question</td>
+                            <td>Oct 8, 2023</td>
+                            <td>Read</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="tab-content" id="products-tab">
+                <h2>Product Management</h2>
+                <p>Here you can add, edit, or remove products from your store.</p>
+                <div class="product-form" style="margin-top: 30px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="product-name">Product Name</label>
+                            <input type="text" id="product-name" placeholder="Enter product name">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-price">Price ($)</label>
+                            <input type="number" id="product-price" placeholder="Enter price">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" placeholder="Enter product description" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Montserrat', sans-serif; min-height: 100px;"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-category">Category</label>
+                        <select id="product-category" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Montserrat', sans-serif;">
+                            <option value="">Select Category</option>
+                            <option value="necklaces">Necklaces</option>
+                            <option value="rings">Rings</option>
+                            <option value="earrings">Earrings</option>
+                            <option value="bracelets">Bracelets</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn" style="margin-top: 20px;">Add Product</button>
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <h3>Existing Products</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                        <div style="background: var(--light-gray); border-radius: 8px; overflow: hidden;">
+                            <div style="height: 200px; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Product" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div style="padding: 15px;">
+                                <h4>Lustrous Gold Necklace</h4>
+                                <p style="color: var(--primary-gold); font-weight: 600; margin: 10px 0;">$1,250.00</p>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn" style="padding: 8px 15px; font-size: 0.9rem;">Edit</button>
+                                    <button class="btn btn-outline" style="padding: 8px 15px; font-size: 0.9rem;">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--light-gray); border-radius: 8px; overflow: hidden;">
+                            <div style="height: 200px; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=776&q=80" alt="Product" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div style="padding: 15px;">
+                                <h4>Eternal Diamond Ring</h4>
+                                <p style="color: var(--primary-gold); font-weight: 600; margin: 10px 0;">$2,800.00</p>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn" style="padding: 8px 15px; font-size: 0.9rem;">Edit</button>
+                                    <button class="btn btn-outline" style="padding: 8px 15px; font-size: 0.9rem;">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="upload-tab">
+                <h2>Image Upload</h2>
+                <p>Upload images for your products, collections, or website banners.</p>
+                
+                <div class="image-upload">
+                    <div class="upload-area" id="upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to browse or drag & drop images here</p>
+                        <input type="file" id="file-input" multiple style="display: none;">
+                    </div>
+                    
+                    <div class="upload-preview" id="upload-preview">
+                        <!-- Preview images will be added here -->
+                    </div>
+                    
+                    <button class="btn" id="upload-btn" style="margin-top: 20px;">Upload Images</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="message-modal" id="message-modal">
+        <div class="message-header">
+            <h3>Customer Message</h3>
+            <button class="close-message" id="close-message">&times;</button>
+        </div>
+        <div class="message-details">
+            <div class="message-detail">
+                <span class="message-label">From:</span>
+                <span id="message-from">Robert Wilson</span>
+            </div>
+            <div class="message-detail">
+                <span class="message-label">Email:</span>
+                <span id="message-email">robert.wilson@example.com</span>
+            </div>
+            <div class="message-detail">
+                <span class="message-label">Date:</span>
+                <span id="message-date">Oct 12, 2023</span>
+            </div>
+            <div class="message-detail">
+                <span class="message-label">Subject:</span>
+                <span id="message-subject">Custom order inquiry</span>
+            </div>
+        </div>
+        <div class="message-content" id="message-content">
+            <p>Hello, I'm interested in a custom necklace with a specific gemstone. Can you create pieces with aquamarine stones? I'd like something in a pendant style with a gold chain.</p>
+            <p>Please let me know if this is possible and what the process would be. Thank you!</p>
+        </div>
+        <div class="message-reply" style="margin-top: 20px;">
+            <h4>Reply to Customer</h4>
+            <textarea placeholder="Type your response here..." rows="4" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Montserrat', sans-serif; margin-top: 10px;"></textarea>
+            <button class="btn" style="margin-top: 15px;">Send Response</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        // Sample messages data
+        const messages = [
+            {
+                id: 1,
+                from: "Robert Wilson",
+                email: "robert.wilson@example.com",
+                date: "Oct 12, 2023",
+                subject: "Custom order inquiry",
+                content: "Hello, I'm interested in a custom necklace with a specific gemstone. Can you create pieces with aquamarine stones? I'd like something in a pendant style with a gold chain.\n\nPlease let me know if this is possible and what the process would be. Thank you!",
+                read: false
+            },
+            {
+                id: 2,
+                from: "Jennifer Lee",
+                email: "jennifer.lee@example.com",
+                date: "Oct 11, 2023",
+                subject: "Question about ring sizing",
+                content: "I'm interested in purchasing the Eternal Diamond Ring but I'm unsure about my ring size. Do you offer resizing services if the ring doesn't fit? How does that process work?",
+                read: true
+            },
+            {
+                id: 3,
+                from: "David Miller",
+                email: "david.miller@example.com",
+                date: "Oct 10, 2023",
+                subject: "Shipping information request",
+                content: "I placed an order last week (#ORD-2023-003) and was wondering about the shipping status. Could you provide me with a tracking number? Also, what is your policy on international shipping to Canada?",
+                read: true
+            },
+            {
+                id: 4,
+                from: "Amanda Johnson",
+                email: "amanda.johnson@example.com",
+                date: "Oct 9, 2023",
+                subject: "Wedding ring consultation",
+                content: "My fiancé and I are looking for custom wedding rings. We'd like to schedule a consultation to discuss design options and pricing. What availability do you have next week?",
+                read: false
+            },
+            {
+                id: 5,
+                from: "Thomas Wright",
+                email: "thomas.wright@example.com",
+                date: "Oct 8, 2023",
+                subject: "Product availability question",
+                content: "I'm interested in the Classic Pearl Earrings. Are they currently in stock? If so, how long would shipping take to New York?",
+                read: true
+            }
+        ];
+
+        let uploadedImages = [];
+        
+        // DOM Elements
+        const loginForm = document.getElementById('login-form');
+        const adminLogin = document.getElementById('admin-login');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const logoutBtn = document.getElementById('logout-btn');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const messageRows = document.querySelectorAll('.message-row');
+        const messageModal = document.getElementById('message-modal');
+        const closeMessage = document.getElementById('close-message');
+        const overlay = document.getElementById('overlay');
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const uploadPreview = document.getElementById('upload-preview');
+        const uploadBtn = document.getElementById('upload-btn');
+        
+        // Event Listeners
+        loginForm.addEventListener('submit', handleLogin);
+        logoutBtn.addEventListener('click', handleLogout);
+        
+        // Tab functionality
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all tabs
+                tabBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all tab content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show the corresponding tab content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Message row click event
+        messageRows.forEach(row => {
+            row.addEventListener('click', function() {
+                const messageId = this.getAttribute('data-message');
+                openMessageModal(messageId);
+            });
+        });
+        
+        // Close message modal
+        closeMessage.addEventListener('click', closeMessageModal);
+        overlay.addEventListener('click', closeMessageModal);
+        
+        // Image upload functionality
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', handleFileSelect);
+        
+        uploadBtn.addEventListener('click', uploadImages);
+        
+        // Functions
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple authentication (in a real application, this would be server-side)
+            if (username === 'admin' && password === 'password') {
+                adminLogin.style.display = 'none';
+                adminDashboard.style.display = 'block';
+            } else {
+                alert('Invalid credentials. Please try again.');
+            }
+        }
+        
+        function handleLogout(e) {
+            e.preventDefault();
+            adminLogin.style.display = 'flex';
+            adminDashboard.style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+        
+        function openMessageModal(messageId) {
+            const message = messages.find(m => m.id == messageId);
+            if (message) {
+                document.getElementById('message-from').textContent = message.from;
+                document.getElementById('message-email').textContent = message.email;
+                document.getElementById('message-date').textContent = message.date;
+                document.getElementById('message-subject').textContent = message.subject;
+                document.getElementById('message-content').textContent = message.content;
+                
+                // Mark as read
+                if (!message.read) {
+                    message.read = true;
+                    const row = document.querySelector(`[data-message="${messageId}"]`);
+                    row.classList.remove('message-unread');
+                    row.querySelector('td:last-child').textContent = 'Read';
+                }
+                
+                messageModal.classList.add('open');
+                overlay.classList.add('active');
+            }
+        }
+        
+        function closeMessageModal() {
+            messageModal.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+        
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (!files.length) return;
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                if (!file.type.match('image.*')) continue;
+                
+                const reader = new FileReader();
+                reader.onload = (function(theFile) {
+                    return function(e) {
+                        const previewItem = document.createElement('div');
+                        previewItem.className = 'preview-item';
+                        
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.title = theFile.name;
+                        
+                        const removeBtn = document.createElement('div');
+                        removeBtn.className = 'preview-remove';
+                        removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                        removeBtn.addEventListener('click', function() {
+                            previewItem.remove();
+                            const index = uploadedImages.indexOf(theFile);
+                            if (index !== -1) {
+                                uploadedImages.splice(index, 1);
+                            }
+                        });
+                        
+                        previewItem.appendChild(img);
+                        previewItem.appendChild(removeBtn);
+                        uploadPreview.appendChild(previewItem);
+                        
+                        uploadedImages.push(theFile);
+                    };
+                })(file);
+                
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function uploadImages() {
+            if (uploadedImages.length === 0) {
+                alert('Please select images to upload first.');
+                return;
+            }
+            
+            // Simulate upload process
+            alert(`Uploading ${uploadedImages.length} images...`);
+            
+            // Clear preview and uploaded images
+            uploadPreview.innerHTML = '';
+            uploadedImages = [];
+            fileInput.value = '';
+        }
+    </script>
+</body>
+</html>
